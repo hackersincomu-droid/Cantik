@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teman Tapi Cinta — Level 2</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    min-height:100vh;
+    background:radial-gradient(circle at 50% 15%, #241c38 0%, #161122 55%, #0a0712 100%);
+    font-family:'Segoe UI', system-ui, sans-serif;
+    color:#fff; display:flex; align-items:center; justify-content:center;
+    padding:20px; overflow-x:hidden; position:relative;
+  }
+  body::before {
+    content:""; position:fixed; inset:0;
+    background-image:
+      radial-gradient(1px 1px at 18% 24%, #ffd9ec88, transparent),
+      radial-gradient(1px 1px at 78% 16%, #fff6, transparent),
+      radial-gradient(1.5px 1.5px at 44% 78%, #ffb3d9aa, transparent),
+      radial-gradient(1px 1px at 86% 64%, #fff5, transparent);
+    pointer-events:none; z-index:0;
+    animation:twinkle 4s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle { from{opacity:.45} to{opacity:1} }
+
+  .wrap { width:100%; max-width:400px; position:relative; z-index:2; }
+
+  .menu-card {
+    background:linear-gradient(160deg,rgba(34,25,52,.95),rgba(15,11,26,.98));
+    border:1px solid rgba(232,138,190,.35); border-radius:22px;
+    padding:26px 22px; text-align:center;
+    box-shadow:0 20px 60px #0008, inset 0 1px 0 #fff1;
+  }
+  .tag { font-size:.6rem; letter-spacing:3px; color:#e88abe; text-transform:uppercase; margin-bottom:10px; }
+  h1 { font-size:1.4rem; font-weight:500; margin-bottom:8px; }
+  h1 em { color:#e88abe; font-style:italic; }
+  .sub { font-size:.8rem; color:#9a8cb0; line-height:1.6; margin-bottom:18px; }
+
+  .game-menu { display:grid; gap:10px; margin-top:14px; }
+  .menu-btn {
+    display:flex; align-items:center; gap:12px; text-align:left;
+    padding:14px 16px; border-radius:14px; cursor:pointer;
+    background:#161022; border:1px solid #2c2040; color:#e8d8f0;
+    transition:.2s;
+  }
+  .menu-btn:hover { border-color:#e88abe; background:#1c1430; }
+  .menu-btn:active { transform:scale(.97); }
+  .menu-btn .em { font-size:1.6rem; }
+  .menu-btn .txt h3 { font-size:.88rem; font-weight:600; }
+  .menu-btn .txt p { font-size:.68rem; color:#7a6a90; margin-top:2px; }
+
+  .screen {
+    position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+    padding:20px; z-index:10; overflow-y:auto;
+  }
+  .screen.show { display:flex; }
+  .panel {
+    width:100%; max-width:380px; margin:auto;
+    background:linear-gradient(160deg,rgba(34,25,52,.96),rgba(15,11,26,.98));
+    border:1px solid rgba(232,138,190,.35); border-radius:22px;
+    padding:24px 20px; box-shadow:0 20px 60px #0008;
+    animation:pop .35s ease;
+  }
+  @keyframes pop { from{opacity:0; transform:translateY(14px) scale(.96)} to{opacity:1; transform:none} }
+
+  .screen-head {
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:14px;
+  }
+  .screen-head h2 { font-size:.95rem; color:#e88abe; letter-spacing:1px; }
+  .back-btn {
+    background:transparent; border:1px solid #3a2a52; color:#9a8cb0;
+    border-radius:99px; padding:6px 12px; font-size:.7rem; cursor:pointer;
+  }
+  .back-btn:hover { border-color:#e88abe; color:#e88abe; }
+
+  .prompt { font-size:.82rem; color:#d8cce8; line-height:1.6; margin-bottom:14px; text-align:center; }
+
+  /* ==== GAME 1: LENGKAPI KALIMAT ==== */
+  .sentence-blank {
+    font-size:1rem; line-height:1.8; color:#f0e8f8;
+    text-align:center; margin:16px 0 20px; font-style:italic;
+  }
+  .sentence-blank .blank {
+    display:inline-block; min-width:80px; border-bottom:2px solid #e88abe;
+    color:#ffd93d; font-style:normal; font-weight:700;
+  }
+  .opt-list { display:grid; gap:8px; }
+  .opt-btn {
+    padding:12px 14px; background:#161022; border:1px solid #2c2040;
+    border-radius:12px; color:#d8cce8; font-size:.82rem; cursor:pointer;
+    transition:.2s; text-align:left;
+  }
+  .opt-btn:hover { border-color:#e88abe; background:#1c1430; }
+  .opt-btn.correct { border-color:#10b981; background:#10b98122; color:#6bffb8; }
+  .opt-btn.wrong { border-color:#ef4444; background:#ef444422; color:#ff9b9b; }
+
+  /* ==== GAME 2: KALKULATOR KEDEKATAN ==== */
+  .question-row {
+    background:#140e20; border:1px solid #2a1e3e; border-radius:14px;
+    padding:14px; margin-bottom:10px;
+  }
+  .question-row p { font-size:.8rem; color:#d8cce8; margin-bottom:10px; }
+  .scale { display:flex; justify-content:space-between; }
+  .scale-btn {
+    flex:1; padding:8px 4px; margin:0 2px; background:#1a1228;
+    border:1px solid #2c2040; border-radius:8px; color:#9a8cb0;
+    font-size:.68rem; cursor:pointer; transition:.15s;
+  }
+  .scale-btn.active { background:#e88abe; color:#160c1e; border-color:#e88abe; font-weight:700; }
+
+  .calc-result {
+    text-align:center; margin:16px 0;
+  }
+  .calc-result .big {
+    font-size:3rem; font-weight:700; color:#ffd93d;
+    font-family:'Courier New', monospace;
+  }
+  .calc-result .lbl { font-size:.7rem; letter-spacing:2px; color:#9a8cb0; }
+  .calc-result .note { font-size:.8rem; color:#d8cce8; margin-top:10px; line-height:1.5; }
+
+  /* ==== GAME 3: LOCK SCREEN ==== */
+  .lock-input-row { display:flex; gap:8px; }
+  .lock-input {
+    flex:1; padding:12px 14px; background:#0f0a16;
+    border:1px solid #2c2040; border-radius:12px;
+    color:#fff; font-size:.85rem; outline:none; text-align:center;
+    letter-spacing:2px; font-family:'Courier New', monospace;
+  }
+  .lock-input:focus { border-color:#e88abe; }
+  .lock-btn {
+    padding:12px 16px; background:#e88abe; border:none;
+    border-radius:12px; color:#160c1e; font-weight:700; font-size:.78rem; cursor:pointer;
+  }
+
+  .unlock-stage {
+    text-align:center; padding:20px 0;
+  }
+  .unlock-stage .big { font-size:3rem; margin-bottom:10px; }
+  .unlock-stage h3 { font-size:1.05rem; color:#ffd93d; margin-bottom:8px; }
+  .unlock-stage p { font-size:.82rem; color:#d8cce8; line-height:1.7; }
+
+  .conf {
+    position:fixed; width:8px; height:8px; z-index:20; pointer-events:none;
+    animation:confFall linear forwards;
+  }
+  @keyframes confFall { to{transform:translateY(110vh) rotate(720deg);opacity:0} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="menu-card">
+    <div class="tag">● Level 2 · Lanjutan</div>
+    <h1>Teman Tapi <em>Cinta</em></h1>
+    <div class="sub">Tiga game lanjutan buat nguji seberapa nyambung kalian.</div>
+
+    <div style="margin-bottom:12px;">
+      <button class="back-btn" onclick="location.href='index.html'">← Balik ke Awal</button>
+    </div>
+    <div class="game-menu">
+      <div class="menu-btn" onclick="openScreen('screen1')">
+        <div class="em">💬</div>
+        <div class="txt">
+          <h3>Lengkapi Kalimat</h3>
+          <p>Pilih kata yang pas buat kalimat rindu</p>
+        </div>
+      </div>
+      <div class="menu-btn" onclick="openScreen('screen2')">
+        <div class="em">🧮</div>
+        <div class="txt">
+          <h3>Kalkulator Kedekatan</h3>
+          <p>Hitung persentase teman-tapi-cinta</p>
+        </div>
+      </div>
+      <div class="menu-btn" onclick="openScreen('screen3')">
+        <div class="em">🔐</div>
+        <div class="txt">
+          <h3>Kunci Level 2</h3>
+          <p>Masukkan kode buat buka pesan rahasia</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 1: LENGKAPI KALIMAT -->
+<div class="screen" id="screen1">
+  <div class="panel">
+    <div class="screen-head">
+      <h2>💬 Lengkapi Kalimat</h2>
+      <button class="back-btn" onclick="closeScreen('screen1')">Kembali</button>
+    </div>
+    <div class="prompt">Pilih satu kata yang melengkapi kalimat di bawah.</div>
+    <div class="sentence-blank" id="sentenceBox"></div>
+    <div class="opt-list" id="optList"></div>
+    <div id="s1Feedback" style="margin-top:12px; font-size:.8rem; color:#e8d8c8; text-align:center;"></div>
+  </div>
+</div>
+
+<!-- SCREEN 2: KALKULATOR KEDEKATAN -->
+<div class="screen" id="screen2">
+  <div class="panel">
+    <div class="screen-head">
+      <h2>🧮 Kalkulator Kedekatan</h2>
+      <button class="back-btn" onclick="closeScreen('screen2')">Kembali</button>
+    </div>
+    <div class="prompt">Jawab 4 pertanyaan ini buat lihat persentase kedekatan kalian.</div>
+    <div id="questionList"></div>
+    <button class="lock-btn" style="width:100%; margin-top:8px;" onclick="hitungKedekatan()">Hitung Sekarang</button>
+    <div class="calc-result" id="calcResult" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- SCREEN 3: LOCK SCREEN -->
+<div class="screen" id="screen3">
+  <div class="panel">
+    <div class="screen-head">
+      <h2>🔐 Kunci Level 2</h2>
+      <button class="back-btn" onclick="closeScreen('screen3')">Kembali</button>
+    </div>
+    <div id="lockStage">
+      <div class="prompt">Masukkan kode rahasia buat buka pesan terakhir.<br><span style="font-size:.7rem; color:#7a6a90;">Hint: 4 huruf, nama hubungan ini.</span></div>
+      <div class="lock-input-row">
+        <input class="lock-input" id="lockCode" maxlength="10" placeholder="ketik kode...">
+        <button class="lock-btn" onclick="checkLock()">Buka</button>
+      </div>
+      <div id="lockFeedback" style="margin-top:12px; font-size:.78rem; color:#e8d8c8; text-align:center;"></div>
+    </div>
+    <div class="unlock-stage" id="unlockStage" style="display:none;">
+      <div class="big">🌙</div>
+      <h3>Kode Benar!</h3>
+      <p>
+        Teman tapi cinta bukan tentang status. Ini tentang dua orang yang
+        memilih tetap ada, walau nggak pernah saling memiliki.
+      </p>
+      <p style="margin-top:12px; font-style:italic; color:#e88abe;">
+        — Sebatas teman, setulus itu.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+function openScreen(id) { document.getElementById(id).classList.add('show'); }
+function closeScreen(id) { document.getElementById(id).classList.remove('show'); }
+
+/* ===== GAME 1: LENGKAPI KALIMAT ===== */
+const sentenceData = {
+  text: ["Aku nggak minta jadi pacar, cuma minta tetap jadi ", " kamu."],
+  options: ['teman', 'pacar', 'musuh', 'mantan'],
+  correct: 'teman'
+};
+
+function initScreen1() {
+  document.getElementById('sentenceBox').innerHTML = sentenceData.text[0] + '<span class="blank" id="blankWord">____</span>' + sentenceData.text[1];
+  const optList = document.getElementById('optList');
+  optList.innerHTML = '';
+  sentenceData.options.forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.textContent = opt;
+    b.onclick = () => {
+      if (opt === sentenceData.correct) {
+        b.classList.add('correct');
+        document.getElementById('blankWord').textContent = opt;
+        document.getElementById('s1Feedback').textContent = '✅ Tepat. Teman yang paling ngerti, bukan yang paling punya.';
+      } else {
+        b.classList.add('wrong');
+        document.getElementById('s1Feedback').textContent = '❌ Coba lagi, bukan itu jawabannya.';
+        setTimeout(() => b.classList.remove('wrong'), 600);
+      }
+    };
+    optList.appendChild(b);
+  });
+  document.getElementById('s1Feedback').textContent = '';
+}
+
+/* ===== GAME 2: KALKULATOR KEDEKATAN ===== */
+const questions = [
+  { q:'Seberapa sering ngobrol tanpa alasan?', opts:['Jarang','Kadang','Sering','Tiap Hari'] },
+  { q:'Kalau ada masalah, siapa yang pertama dihubungi?', opts:['Dia','Teman lain','Sendiri','Tergantung'] },
+  { q:'Pernah ngerasa cemburu tapi diem?', opts:['Nggak pernah','Pernah','Sering','Selalu'] },
+  { q:'Menurut kamu, hubungan ini bakal ke mana?', opts:['Teman terus','Lebih dari teman','Nggak tau','Terserah'] }
+];
+
+function initScreen2() {
+  const list = document.getElementById('questionList');
+  list.innerHTML = '';
+  questions.forEach((item, idx) => {
+    const row = document.createElement('div');
+    row.className = 'question-row';
+    row.innerHTML = `<p>${idx+1}. ${item.q}</p>`;
+    const scale = document.createElement('div');
+    scale.className = 'scale';
+    item.opts.forEach((opt, oi) => {
+      const b = document.createElement('button');
+      b.className = 'scale-btn';
+      b.textContent = opt;
+      b.onclick = () => {
+        scale.querySelectorAll('.scale-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        b.dataset.score = oi + 1;
+      };
+      scale.appendChild(b);
+    });
+    row.appendChild(scale);
+    list.appendChild(row);
+  });
+  document.getElementById('calcResult').style.display = 'none';
+}
+
+function hitungKedekatan() {
+  const rows = document.querySelectorAll('#questionList .question-row');
+  let total = 0, answered = 0;
+  rows.forEach(row => {
+    const active = row.querySelector('.scale-btn.active');
+    if (active) { total += Number(active.dataset.score || 0); answered++; }
+  });
+  const res = document.getElementById('calcResult');
+  if (answered < questions.length) {
+    res.style.display = 'block';
+    res.innerHTML = `<div class="note">Jawab semua pertanyaan dulu ya.</div>`;
+    return;
+  }
+  const percent = Math.round((total / (questions.length * 4)) * 100);
+  let note = '';
+  if (percent >= 85) note = 'Kalian itu udah lebih dari teman, cuma belum ada nama.';
+  else if (percent >= 65) note = 'Deket banget. Hati-hati, nanti beneran nggak bisa balik jadi biasa.';
+  else if (percent >= 45) note = 'Teman yang nyaman. Itu udah cukup, tapi mungkin lebih.';
+  else note = 'Masih sebatas teman. Tapi siapa tahu waktu yang jawab.';
+
+  res.style.display = 'block';
+  res.innerHTML = `
+    <div class="big">${percent}%</div>
+    <div class="lbl">Kedekatan Kalian</div>
+    <div class="note">${note}</div>
+  `;
+}
+
+/* ===== GAME 3: LOCK SCREEN ===== */
+const secretCodes = ['cinta','teman','rindu','nyaman'];
+function checkLock() {
+  const val = document.getElementById('lockCode').value.trim().toLowerCase();
+  const fb = document.getElementById('lockFeedback');
+  if (secretCodes.includes(val)) {
+    document.getElementById('lockStage').style.display = 'none';
+    document.getElementById('unlockStage').style.display = 'block';
+    confettiBurst();
+  } else {
+    fb.textContent = '❌ Kode salah. Coba lagi, atau baca hint di atas.';
+  }
+}
+
+function confettiBurst() {
+  const colors = ['#e88abe','#ffd93d','#fff','#ff9ad4','#c88aff'];
+  for (let n = 0; n < 50; n++) {
+    const c = document.createElement('div');
+    c.className = 'conf';
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.top = '-10px';
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+    c.style.animationDuration = (2 + Math.random()*2) + 's';
+    c.style.animationDelay = (Math.random()*.5) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4200);
+  }
+}
+
+// init saat load
+initScreen1();
+initScreen2();
+</script>
+</body>
+</html>

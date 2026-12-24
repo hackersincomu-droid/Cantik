@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teman Tapi Cinta</title>
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<div class="landscape"></div>
+
+<div id="stage1">
+  <div class="letter-card" onclick="openLetter()">
+    <div class="to">Untuk kamu</div>
+    <h2>Teman Tapi Cinta</h2>
+    <p>Sebuah surat kecil, dibuka pelan-pelan.</p>
+    <div class="stamp">● Buka surat</div>
+  </div>
+  <div class="hint">Klik Kartunya! 💌</div>
+</div>
+
+<div class="stage-box" id="introStage">
+  <div class="card">
+    <div class="avatar-wrap">🐼</div>
+    <div class="chat-text"><span id="chatLine"></span><span class="cursor"></span></div>
+    <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+  </div>
+</div>
+
+<!-- GAME A: ANAGRAM CINTA -->
+<div class="stage-box" id="gameA">
+  <div class="card">
+    <div class="mini-title">🎮 Misi 1 · Susun Kata</div>
+    <div class="mini-prompt">Susun huruf acak jadi satu kata yang tepat.</div>
+    <div class="anagram-slots" id="slotsA"></div>
+    <div class="letter-pool" id="poolA"></div>
+    <div class="feedback" id="feedbackA"></div>
+  </div>
+</div>
+<div class="stage-box" id="dialogA">
+  <div class="card">
+    <div class="avatar-wrap">🐼</div>
+    <div class="chat-text"><span id="dlgLineA"></span><span class="cursor"></span></div>
+    <div class="progress-track"><div class="progress-fill" id="dlgProgA"></div></div>
+    <div class="stage-actions">
+      <button class="btn-stay" onclick="replayGame('A')">Main Lagi</button>
+      <button class="btn-next" onclick="nextFromDialog('A')">Lanjut →</button>
+    </div>
+  </div>
+</div>
+
+<!-- GAME B: TTT HATI -->
+<div class="stage-box" id="gameB">
+  <div class="card">
+    <div class="mini-title">🎮 Misi 2 · Tic Tac Toe Hati</div>
+    <div class="mini-prompt">Kamu ❤️, aku 🌙. Menang 1 kali buat lanjut.</div>
+    <div class="ttt-board" id="tttBoard"></div>
+    <div class="feedback" id="feedbackB"></div>
+  </div>
+</div>
+<div class="stage-box" id="dialogB">
+  <div class="card">
+    <div class="avatar-wrap">🐼</div>
+    <div class="chat-text"><span id="dlgLineB"></span><span class="cursor"></span></div>
+    <div class="progress-track"><div class="progress-fill" id="dlgProgB"></div></div>
+    <div class="stage-actions">
+      <button class="btn-stay" onclick="replayGame('B')">Main Lagi</button>
+      <button class="btn-next" onclick="nextFromDialog('B')">Lanjut →</button>
+    </div>
+  </div>
+</div>
+
+<!-- GAME C: SIMON -->
+<div class="stage-box" id="gameC">
+  <div class="card">
+    <div class="mini-title">🎮 Misi 3 · Urutan Rasa</div>
+    <div class="mini-prompt">Perhatikan simbol yang nyala, lalu ulangi urutannya.</div>
+    <div class="seq-pad">
+      <button class="simon-btn" id="simon0" onclick="simonPress(0)">❤️</button>
+      <button class="simon-btn" id="simon1" onclick="simonPress(1)">🌙</button>
+      <button class="simon-btn" id="simon2" onclick="simonPress(2)">⭐</button>
+      <button class="simon-btn" id="simon3" onclick="simonPress(3)">🌸</button>
+    </div>
+    <div class="feedback" id="feedbackC"></div>
+  </div>
+</div>
+<div class="stage-box" id="dialogC">
+  <div class="card">
+    <div class="avatar-wrap">🐼</div>
+    <div class="chat-text"><span id="dlgLineC"></span><span class="cursor"></span></div>
+    <div class="progress-track"><div class="progress-fill" id="dlgProgC"></div></div>
+    <div class="stage-actions">
+      <button class="btn-stay" onclick="replayGame('C')">Main Lagi</button>
+      <button class="btn-next" onclick="nextFromDialog('C')">Lanjut →</button>
+    </div>
+  </div>
+</div>
+
+<!-- GAME D: TYPING -->
+<div class="stage-box" id="gameD">
+  <div class="card">
+    <div class="mini-title">🎮 Misi 4 · Kata Hati</div>
+    <div class="mini-prompt">Ketik ulang kata yang muncul, satu per satu.</div>
+    <div id="typingPrompt" style="font-size:1.5rem; font-weight:700; color:#ffd93d; margin:10px 0; letter-spacing:3px;"></div>
+    <div class="typing-box">
+      <input class="typing-input" id="typingInput" placeholder="ketik di sini...">
+      <button class="typing-btn" onclick="submitTyping()">Kirim</button>
+    </div>
+    <div class="feedback" id="feedbackD"></div>
+  </div>
+</div>
+<div class="stage-box" id="dialogD">
+  <div class="card">
+    <div class="avatar-wrap">🐼</div>
+    <div class="chat-text"><span id="dlgLineD"></span><span class="cursor"></span></div>
+    <div class="progress-track"><div class="progress-fill" id="dlgProgD"></div></div>
+    <div class="stage-actions">
+      <button class="btn-stay" onclick="replayGame('D')">Main Lagi</button>
+      <button class="btn-next" onclick="nextFromDialog('D')">Lanjut →</button>
+    </div>
+  </div>
+</div>
+
+<!-- GAME E: SLIDER RINDU -->
+<div class="stage-box" id="gameE">
+  <div class="card">
+    <div class="mini-title">🎮 Misi 5 · Slider Rindu</div>
+    <div class="mini-prompt">Geser sampai 100%, tahan 1 detik.</div>
+    <div class="slider-wrap">
+      <input type="range" id="sliderRindu" min="0" max="100" value="0">
+    </div>
+    <div class="slider-val" id="sliderVal">0%</div>
+    <div class="feedback" id="feedbackE"></div>
+  </div>
+</div>
+<div class="stage-box" id="dialogE">
+  <div class="card">
+    <div class="avatar-wrap">🐼</div>
+    <div class="chat-text"><span id="dlgLineE"></span><span class="cursor"></span></div>
+    <div class="progress-track"><div class="progress-fill" id="dlgProgE"></div></div>
+    <div class="stage-actions">
+      <button class="btn-stay" onclick="replayGame('E')">Main Lagi</button>
+      <button class="btn-next" onclick="nextFromDialog('E')">Lanjut →</button>
+    </div>
+  </div>
+</div>
+
+<!-- GAME F: TEMUKAN YANG BEDA -->
+<div class="stage-box" id="gameF">
+  <div class="card">
+    <div class="mini-title">🎮 Misi 6 · Yang Beda</div>
+    <div class="mini-prompt">Temukan 1 yang beda dari 16.</div>
+    <div class="grid-pick" id="pickGrid"></div>
+    <div class="feedback" id="feedbackF"></div>
+  </div>
+</div>
+<div class="stage-box" id="dialogF">
+  <div class="card">
+    <div class="avatar-wrap">🐼</div>
+    <div class="chat-text"><span id="dlgLineF"></span><span class="cursor"></span></div>
+    <div class="progress-track"><div class="progress-fill" id="dlgProgF"></div></div>
+    <div class="stage-actions">
+      <button class="btn-stay" onclick="replayGame('F')">Main Lagi</button>
+      <button class="btn-next" onclick="nextFromDialog('F')">Lanjut →</button>
+    </div>
+  </div>
+</div>
+
+<!-- GAME G: KEJAR HATI -->
+<div class="stage-box" id="gameG">
+  <div class="card">
+    <div class="mini-title">🎮 Misi 7 · Kejar Hati</div>
+    <div class="mini-prompt">Klik 5 hati sebelum waktu habis.</div>
+    <div class="tap-timer" id="reactTimer" style="font-size:1.6rem; color:#ffd93d; font-weight:700;">12</div>
+    <div id="reactTarget" class="react-target" onclick="hitTarget()">❤️</div>
+    <div class="feedback" id="feedbackG"></div>
+  </div>
+</div>
+<div class="stage-box" id="dialogG">
+  <div class="card">
+    <div class="avatar-wrap">🐼</div>
+    <div class="chat-text"><span id="dlgLineG"></span><span class="cursor"></span></div>
+    <div class="progress-track"><div class="progress-fill" id="dlgProgG"></div></div>
+    <div class="stage-actions">
+      <button class="btn-stay" onclick="replayGame('G')">Main Lagi</button>
+      <button class="btn-next" onclick="finishAll()">Lihat Pesan →</button>
+    </div>
+  </div>
+</div>
+
+<div id="finalStage">
+  <div class="final-wrap">
+    <div class="final-avatar">🐼</div>
+    <div class="final-card">
+      <h3>💌 Teman Tapi Cinta</h3>
+      <div class="typed" id="finalTyped"></div>
+      <div class="sign">— Sebatas Teman, Setulus Itu</div>
+    </div>
+    <div style="display:flex; gap:8px; justify-content:center; margin-top:14px;">
+      <button class="replay-btn" style="margin-top:0;" onclick="resetAll()">Main Ulang 🔁</button>
+      <button class="replay-btn" style="margin-top:0; background:#e88abe; color:#160c1e;" onclick="location.href='lanjutan.html'">Lanjut Level 2 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Slot lagu: nanti tinggal ganti src -->
+<audio id="bgm" src="" preload="none" loop></audio>
+
+<script src="app.js?v=3"></script>
+</body>
+</html>
