@@ -206,86 +206,37 @@
     </div>
 
 <!-- Slot lagu: nanti tinggal ganti src -->
-<audio id="bgm" src="kecewa.mp3" preload="none" loop></audio>
+
 
 <script src="app.js?v=3"></script>
 
-<button id="musicFab" title="Putar/Jeda Musik">🎵</button>
-<audio id="bgm2" src="kecewa.mp3" preload="auto" loop></audio>
+<button id="musicFab" onclick="window.__toggleBg && window.__toggleBg()" title="Putar/Jeda Musik">🎵</button>
+
+
+
+<audio id="bgm" src="kecewa.mp3" preload="auto" loop></audio>
+
 <script>
 (function(){
+  const audio = document.getElementById('bgm');
   const fab = document.getElementById('musicFab');
-  const audio = document.getElementById('bgm2');
-  let dragging = false, moved = false;
-  let startX = 0, startY = 0, origLeft = null, origTop = null;
-
-  function setPosFromTouch(t) {
-    let x = t.clientX - startX;
-    let y = t.clientY - startY;
-    x = Math.max(8, Math.min(window.innerWidth - fab.offsetWidth - 8, x));
-    y = Math.max(8, Math.min(window.innerHeight - fab.offsetHeight - 8, y));
-    fab.style.left = x + 'px';
-    fab.style.top = y + 'px';
-    fab.style.right = 'auto';
-    fab.style.bottom = 'auto';
-  }
-
-  fab.addEventListener('touchstart', (e) => {
-    const t = e.touches[0];
-    dragging = true; moved = false;
-    startX = t.clientX - fab.offsetLeft;
-    startY = t.clientY - fab.offsetTop;
-  }, { passive: true });
-
-  fab.addEventListener('touchmove', (e) => {
-    if (!dragging) return;
-    moved = true;
-    setPosFromTouch(e.touches[0]);
-  }, { passive: true });
-
-  fab.addEventListener('touchend', () => {
-    dragging = false;
-    if (!moved) toggleMusic();
-  });
-
-  fab.addEventListener('mousedown', (e) => {
-    dragging = true; moved = false;
-    startX = e.clientX - fab.offsetLeft;
-    startY = e.clientY - fab.offsetTop;
-    e.preventDefault();
-  });
-  document.addEventListener('mousemove', (e) => {
-    if (!dragging) return;
-    moved = true;
-    let x = e.clientX - startX;
-    let y = e.clientY - startY;
-    x = Math.max(8, Math.min(window.innerWidth - fab.offsetWidth - 8, x));
-    y = Math.max(8, Math.min(window.innerHeight - fab.offsetHeight - 8, y));
-    fab.style.left = x + 'px';
-    fab.style.top = y + 'px';
-    fab.style.right = 'auto';
-    fab.style.bottom = 'auto';
-  });
-  document.addEventListener('mouseup', () => {
-    if (!dragging) return;
-    dragging = false;
-    if (!moved) toggleMusic();
-  });
-
-  function toggleMusic() {
+  if (!audio || !fab) return;
+  window.__toggleBg = function(){
     if (audio.paused) {
-      audio.play().then(() => {
-        fab.classList.add('playing');
-        fab.textContent = '⏸';
-      }).catch(() => {});
+      audio.play().then(()=>{ fab.classList.add('playing'); fab.textContent='⏸'; })
+        .catch(err => {
+          console.log('play error:', err);
+          fab.textContent='❌';
+          setTimeout(()=>fab.textContent='🎵', 1200);
+        });
     } else {
-      audio.pause();
-      fab.classList.remove('playing');
-      fab.textContent = '🎵';
+      audio.pause(); fab.classList.remove('playing'); fab.textContent='🎵';
     }
-  }
+  };
+  audio.addEventListener('play', ()=>{ fab.classList.add('playing'); fab.textContent='⏸'; });
+  audio.addEventListener('pause', ()=>{ fab.classList.remove('playing'); fab.textContent='🎵'; });
+  audio.addEventListener('error', ()=>{ console.log('audio error', audio.error); fab.textContent='🚫'; });
 })();
 </script>
-
 </body>
 </html>
