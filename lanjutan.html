@@ -149,135 +149,9 @@
   @keyframes confFall { to{transform:translateY(110vh) rotate(720deg);opacity:0} }
 
 /* Floating draggable music button */
-#musicFab {
-  position: fixed;
-  right: 16px;
-  bottom: 80px;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #ff9ad4, #c88aff);
-  border: 2px solid #fff3;
-  color: #160c1e;
-  font-size: 1.4rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 9999;
-  box-shadow: 0 8px 24px #0008, 0 0 0 4px #e88abe33;
-  user-select: none;
-  touch-action: none;
-  transition: transform .15s;
-}
-#musicFab:active { transform: scale(.92); }
-#musicFab.playing { box-shadow: 0 8px 24px #0008, 0 0 0 6px #e88abe66; }
 
-</style>
-</head>
-<body>
-<div class="wrap">
-  <div class="menu-card">
-    <div class="tag">● Level 2 · Lanjutan</div>
-    <h1>Teman Tapi <em>Cinta</em></h1>
-    <div class="sub">Tiga game lanjutan buat nguji seberapa nyambung kalian.</div>
 
-    <div style="margin-bottom:12px;">
-      <button class="back-btn" onclick="location.href='index.html'">← Balik ke Awal</button>
-    </div>
-    <div class="game-menu">
-      <div class="menu-btn" onclick="openScreen('screen1')">
-        <div class="em">💬</div>
-        <div class="txt">
-          <h3>Lengkapi Kalimat</h3>
-          <p>Pilih kata yang pas buat kalimat rindu</p>
-        </div>
-      </div>
-      <div class="menu-btn" onclick="openScreen('screen2')">
-        <div class="em">🧮</div>
-        <div class="txt">
-          <h3>Kalkulator Kedekatan</h3>
-          <p>Hitung persentase teman-tapi-cinta</p>
-        </div>
-      </div>
-      <div class="menu-btn" onclick="openScreen('screen3')">
-        <div class="em">🔐</div>
-        <div class="txt">
-          <h3>Kunci Level 2</h3>
-          <p>Masukkan kode buat buka pesan rahasia</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- SCREEN 1: LENGKAPI KALIMAT -->
-<div class="screen" id="screen1">
-  <div class="panel">
-    <div class="screen-head">
-      <h2>💬 Lengkapi Kalimat</h2>
-      <button class="back-btn" onclick="closeScreen('screen1')">Kembali</button>
-    </div>
-    <div class="prompt">Pilih satu kata yang melengkapi kalimat di bawah.</div>
-    <div class="sentence-blank" id="sentenceBox"></div>
-    <div class="opt-list" id="optList"></div>
-    <div id="s1Feedback" style="margin-top:12px; font-size:.8rem; color:#e8d8c8; text-align:center;"></div>
-  </div>
-</div>
-
-<!-- SCREEN 2: KALKULATOR KEDEKATAN -->
-<div class="screen" id="screen2">
-  <div class="panel">
-    <div class="screen-head">
-      <h2>🧮 Kalkulator Kedekatan</h2>
-      <button class="back-btn" onclick="closeScreen('screen2')">Kembali</button>
-    </div>
-    <div class="prompt">Jawab 4 pertanyaan ini buat lihat persentase kedekatan kalian.</div>
-    <div id="questionList"></div>
-    <button class="lock-btn" style="width:100%; margin-top:8px;" onclick="hitungKedekatan()">Hitung Sekarang</button>
-    <div class="calc-result" id="calcResult" style="display:none;"></div>
-  </div>
-</div>
-
-<!-- SCREEN 3: LOCK SCREEN -->
-<div class="screen" id="screen3">
-  <div class="panel">
-    <div class="screen-head">
-      <h2>🔐 Kunci Level 2</h2>
-      <button class="back-btn" onclick="closeScreen('screen3')">Kembali</button>
-    </div>
-    <div id="lockStage">
-      <div class="prompt">Masukkan kode rahasia buat buka pesan terakhir.<br><span style="font-size:.7rem; color:#7a6a90;">Hint: 4 huruf, nama hubungan ini.</span></div>
-      <div class="lock-input-row">
-        <input class="lock-input" id="lockCode" maxlength="10" placeholder="ketik kode...">
-        <button class="lock-btn" onclick="checkLock()">Buka</button>
-      </div>
-      <div id="lockFeedback" style="margin-top:12px; font-size:.78rem; color:#e8d8c8; text-align:center;"></div>
-    </div>
-    <div class="unlock-stage" id="unlockStage" style="display:none;">
-      <div class="big">🌙</div>
-      <h3>Kode Benar!</h3>
-      <p>
-        Teman tapi cinta bukan tentang status. Ini tentang dua orang yang
-        memilih tetap ada, walau nggak pernah saling memiliki.
-      </p>
-      <p style="margin-top:12px; font-style:italic; color:#e88abe;">
-        — Sebatas teman, setulus itu.
-      </p>
-    </div>
-  </div>
-</div>
-
-<script>
-function openScreen(id) { document.getElementById(id).classList.add('show'); }
-function closeScreen(id) { document.getElementById(id).classList.remove('show'); }
-
-/* ===== GAME 1: LENGKAPI KALIMAT ===== */
-const sentenceData = {
-  text: ["Aku nggak minta jadi pacar, cuma minta tetap jadi ", " kamu."],
-  options: ['teman', 'pacar', 'musuh', 'mantan'],
-  correct: 'teman'
-};
+;
 
 function initScreen1() {
   document.getElementById('sentenceBox').innerHTML = sentenceData.text[0] + '<span class="blank" id="blankWord">____</span>' + sentenceData.text[1];
@@ -400,33 +274,121 @@ initScreen1();
 initScreen2();
 </script>
 
-<button id="musicFab" onclick="window.__toggleBg && window.__toggleBg()" title="Putar/Jeda Musik">🎵</button>
 
 
 
-<audio id="bgm" src="kecewa.mp3" preload="auto" loop></audio>
 
+
+
+
+
+<div id="miniPlayer">
+  <div id="miniPlayerHeader">
+    <span id="mpTitle">🎵 Kecewa</span>
+    <button id="mpPlayBtn" onclick="mpToggle()">▶</button>
+    <button id="mpToggleBtn" onclick="mpCollapse()">▾</button>
+  </div>
+  <div id="mpProgressRow">
+    <div id="mpSeek" onclick="mpSeek(event)">
+      <div id="mpSeekFill"></div>
+    </div>
+  </div>
+  <div id="mpTimeRow">
+    <span id="mpCur">0:00</span>
+    <span id="mpDur">0:00</span>
+  </div>
+</div>
+<audio id="bgmPlayer" src="kecewa.mp3" preload="auto" loop></audio>
 <script>
 (function(){
-  const audio = document.getElementById('bgm');
-  const fab = document.getElementById('musicFab');
-  if (!audio || !fab) return;
-  window.__toggleBg = function(){
+  const player = document.getElementById('miniPlayer');
+  const audio = document.getElementById('bgmPlayer');
+  const playBtn = document.getElementById('mpPlayBtn');
+  const toggleBtn = document.getElementById('mpToggleBtn');
+  const seekFill = document.getElementById('mpSeekFill');
+  const curEl = document.getElementById('mpCur');
+  const durEl = document.getElementById('mpDur');
+  const header = document.getElementById('miniPlayerHeader');
+
+  window.mpToggle = function(){
     if (audio.paused) {
-      audio.play().then(()=>{ fab.classList.add('playing'); fab.textContent='⏸'; })
-        .catch(err => {
-          console.log('play error:', err);
-          fab.textContent='❌';
-          setTimeout(()=>fab.textContent='🎵', 1200);
-        });
+      audio.play().then(()=>{ playBtn.textContent='⏸'; }).catch(()=>{});
     } else {
-      audio.pause(); fab.classList.remove('playing'); fab.textContent='🎵';
+      audio.pause();
+      playBtn.textContent='▶';
     }
   };
-  audio.addEventListener('play', ()=>{ fab.classList.add('playing'); fab.textContent='⏸'; });
-  audio.addEventListener('pause', ()=>{ fab.classList.remove('playing'); fab.textContent='🎵'; });
-  audio.addEventListener('error', ()=>{ console.log('audio error', audio.error); fab.textContent='🚫'; });
+
+  window.mpCollapse = function(){
+    player.classList.toggle('collapsed');
+    toggleBtn.textContent = player.classList.contains('collapsed') ? '▴' : '▾';
+  };
+
+  window.mpSeek = function(e){
+    const rect = e.currentTarget.getBoundingClientRect();
+    const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    if (audio.duration) audio.currentTime = pct * audio.duration;
+  };
+
+  function fmt(s) {
+    if (!isFinite(s)) return '0:00';
+    const m = Math.floor(s / 60), ss = Math.floor(s % 60);
+    return m + ':' + (ss < 10 ? '0' : '') + ss;
+  }
+
+  audio.addEventListener('loadedmetadata', ()=>{ durEl.textContent = fmt(audio.duration); });
+  audio.addEventListener('timeupdate', ()=>{
+    curEl.textContent = fmt(audio.currentTime);
+    if (audio.duration) seekFill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+  });
+  audio.addEventListener('play', ()=>{ playBtn.textContent = '⏸'; });
+  audio.addEventListener('pause', ()=>{ playBtn.textContent = '▶'; });
+
+  // drag mini player
+  let drag = false, offX = 0, offY = 0;
+  header.addEventListener('touchstart', (e)=>{
+    const t = e.touches[0];
+    drag = true;
+    const r = player.getBoundingClientRect();
+    offX = t.clientX - r.left;
+    offY = t.clientY - r.top;
+  }, { passive: true });
+  header.addEventListener('touchmove', (e)=>{
+    if (!drag) return;
+    const t = e.touches[0];
+    let x = t.clientX - offX;
+    let y = t.clientY - offY;
+    x = Math.max(6, Math.min(window.innerWidth - player.offsetWidth - 6, x));
+    y = Math.max(6, Math.min(window.innerHeight - player.offsetHeight - 6, y));
+    player.style.left = x + 'px';
+    player.style.top = y + 'px';
+    player.style.right = 'auto';
+    player.style.bottom = 'auto';
+  }, { passive: true });
+  header.addEventListener('touchend', ()=>{ drag = false; });
+
+  // mouse drag desktop
+  header.addEventListener('mousedown', (e)=>{
+    drag = true;
+    const r = player.getBoundingClientRect();
+    offX = e.clientX - r.left;
+    offY = e.clientY - r.top;
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove', (e)=>{
+    if (!drag) return;
+    let x = e.clientX - offX;
+    let y = e.clientY - offY;
+    x = Math.max(6, Math.min(window.innerWidth - player.offsetWidth - 6, x));
+    y = Math.max(6, Math.min(window.innerHeight - player.offsetHeight - 6, y));
+    player.style.left = x + 'px';
+    player.style.top = y + 'px';
+    player.style.right = 'auto';
+    player.style.bottom = 'auto';
+  });
+  document.addEventListener('mouseup', ()=>{ drag = false; });
 })();
 </script>
+
 </body>
 </html>

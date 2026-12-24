@@ -210,33 +210,121 @@
 
 <script src="app.js?v=3"></script>
 
-<button id="musicFab" onclick="window.__toggleBg && window.__toggleBg()" title="Putar/Jeda Musik">🎵</button>
 
 
 
-<audio id="bgm" src="kecewa.mp3" preload="auto" loop></audio>
 
+
+
+
+
+<div id="miniPlayer">
+  <div id="miniPlayerHeader">
+    <span id="mpTitle">🎵 Kecewa</span>
+    <button id="mpPlayBtn" onclick="mpToggle()">▶</button>
+    <button id="mpToggleBtn" onclick="mpCollapse()">▾</button>
+  </div>
+  <div id="mpProgressRow">
+    <div id="mpSeek" onclick="mpSeek(event)">
+      <div id="mpSeekFill"></div>
+    </div>
+  </div>
+  <div id="mpTimeRow">
+    <span id="mpCur">0:00</span>
+    <span id="mpDur">0:00</span>
+  </div>
+</div>
+<audio id="bgmPlayer" src="kecewa.mp3" preload="auto" loop></audio>
 <script>
 (function(){
-  const audio = document.getElementById('bgm');
-  const fab = document.getElementById('musicFab');
-  if (!audio || !fab) return;
-  window.__toggleBg = function(){
+  const player = document.getElementById('miniPlayer');
+  const audio = document.getElementById('bgmPlayer');
+  const playBtn = document.getElementById('mpPlayBtn');
+  const toggleBtn = document.getElementById('mpToggleBtn');
+  const seekFill = document.getElementById('mpSeekFill');
+  const curEl = document.getElementById('mpCur');
+  const durEl = document.getElementById('mpDur');
+  const header = document.getElementById('miniPlayerHeader');
+
+  window.mpToggle = function(){
     if (audio.paused) {
-      audio.play().then(()=>{ fab.classList.add('playing'); fab.textContent='⏸'; })
-        .catch(err => {
-          console.log('play error:', err);
-          fab.textContent='❌';
-          setTimeout(()=>fab.textContent='🎵', 1200);
-        });
+      audio.play().then(()=>{ playBtn.textContent='⏸'; }).catch(()=>{});
     } else {
-      audio.pause(); fab.classList.remove('playing'); fab.textContent='🎵';
+      audio.pause();
+      playBtn.textContent='▶';
     }
   };
-  audio.addEventListener('play', ()=>{ fab.classList.add('playing'); fab.textContent='⏸'; });
-  audio.addEventListener('pause', ()=>{ fab.classList.remove('playing'); fab.textContent='🎵'; });
-  audio.addEventListener('error', ()=>{ console.log('audio error', audio.error); fab.textContent='🚫'; });
+
+  window.mpCollapse = function(){
+    player.classList.toggle('collapsed');
+    toggleBtn.textContent = player.classList.contains('collapsed') ? '▴' : '▾';
+  };
+
+  window.mpSeek = function(e){
+    const rect = e.currentTarget.getBoundingClientRect();
+    const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    if (audio.duration) audio.currentTime = pct * audio.duration;
+  };
+
+  function fmt(s) {
+    if (!isFinite(s)) return '0:00';
+    const m = Math.floor(s / 60), ss = Math.floor(s % 60);
+    return m + ':' + (ss < 10 ? '0' : '') + ss;
+  }
+
+  audio.addEventListener('loadedmetadata', ()=>{ durEl.textContent = fmt(audio.duration); });
+  audio.addEventListener('timeupdate', ()=>{
+    curEl.textContent = fmt(audio.currentTime);
+    if (audio.duration) seekFill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+  });
+  audio.addEventListener('play', ()=>{ playBtn.textContent = '⏸'; });
+  audio.addEventListener('pause', ()=>{ playBtn.textContent = '▶'; });
+
+  // drag mini player
+  let drag = false, offX = 0, offY = 0;
+  header.addEventListener('touchstart', (e)=>{
+    const t = e.touches[0];
+    drag = true;
+    const r = player.getBoundingClientRect();
+    offX = t.clientX - r.left;
+    offY = t.clientY - r.top;
+  }, { passive: true });
+  header.addEventListener('touchmove', (e)=>{
+    if (!drag) return;
+    const t = e.touches[0];
+    let x = t.clientX - offX;
+    let y = t.clientY - offY;
+    x = Math.max(6, Math.min(window.innerWidth - player.offsetWidth - 6, x));
+    y = Math.max(6, Math.min(window.innerHeight - player.offsetHeight - 6, y));
+    player.style.left = x + 'px';
+    player.style.top = y + 'px';
+    player.style.right = 'auto';
+    player.style.bottom = 'auto';
+  }, { passive: true });
+  header.addEventListener('touchend', ()=>{ drag = false; });
+
+  // mouse drag desktop
+  header.addEventListener('mousedown', (e)=>{
+    drag = true;
+    const r = player.getBoundingClientRect();
+    offX = e.clientX - r.left;
+    offY = e.clientY - r.top;
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove', (e)=>{
+    if (!drag) return;
+    let x = e.clientX - offX;
+    let y = e.clientY - offY;
+    x = Math.max(6, Math.min(window.innerWidth - player.offsetWidth - 6, x));
+    y = Math.max(6, Math.min(window.innerHeight - player.offsetHeight - 6, y));
+    player.style.left = x + 'px';
+    player.style.top = y + 'px';
+    player.style.right = 'auto';
+    player.style.bottom = 'auto';
+  });
+  document.addEventListener('mouseup', ()=>{ drag = false; });
 })();
 </script>
+
 </body>
 </html>
