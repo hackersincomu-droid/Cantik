@@ -147,6 +147,32 @@
     animation:confFall linear forwards;
   }
   @keyframes confFall { to{transform:translateY(110vh) rotate(720deg);opacity:0} }
+
+/* Floating draggable music button */
+#musicFab {
+  position: fixed;
+  right: 16px;
+  bottom: 80px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ff9ad4, #c88aff);
+  border: 2px solid #fff3;
+  color: #160c1e;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 8px 24px #0008, 0 0 0 4px #e88abe33;
+  user-select: none;
+  touch-action: none;
+  transition: transform .15s;
+}
+#musicFab:active { transform: scale(.92); }
+#musicFab.playing { box-shadow: 0 8px 24px #0008, 0 0 0 6px #e88abe66; }
+
 </style>
 </head>
 <body>
@@ -373,5 +399,83 @@ function confettiBurst() {
 initScreen1();
 initScreen2();
 </script>
+
+<button id="musicFab" title="Putar/Jeda Musik">🎵</button>
+<audio id="bgm2" src="kecewa.mp3" preload="auto" loop></audio>
+<script>
+(function(){
+  const fab = document.getElementById('musicFab');
+  const audio = document.getElementById('bgm2');
+  let dragging = false, moved = false;
+  let startX = 0, startY = 0, origLeft = null, origTop = null;
+
+  function setPosFromTouch(t) {
+    let x = t.clientX - startX;
+    let y = t.clientY - startY;
+    x = Math.max(8, Math.min(window.innerWidth - fab.offsetWidth - 8, x));
+    y = Math.max(8, Math.min(window.innerHeight - fab.offsetHeight - 8, y));
+    fab.style.left = x + 'px';
+    fab.style.top = y + 'px';
+    fab.style.right = 'auto';
+    fab.style.bottom = 'auto';
+  }
+
+  fab.addEventListener('touchstart', (e) => {
+    const t = e.touches[0];
+    dragging = true; moved = false;
+    startX = t.clientX - fab.offsetLeft;
+    startY = t.clientY - fab.offsetTop;
+  }, { passive: true });
+
+  fab.addEventListener('touchmove', (e) => {
+    if (!dragging) return;
+    moved = true;
+    setPosFromTouch(e.touches[0]);
+  }, { passive: true });
+
+  fab.addEventListener('touchend', () => {
+    dragging = false;
+    if (!moved) toggleMusic();
+  });
+
+  fab.addEventListener('mousedown', (e) => {
+    dragging = true; moved = false;
+    startX = e.clientX - fab.offsetLeft;
+    startY = e.clientY - fab.offsetTop;
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove', (e) => {
+    if (!dragging) return;
+    moved = true;
+    let x = e.clientX - startX;
+    let y = e.clientY - startY;
+    x = Math.max(8, Math.min(window.innerWidth - fab.offsetWidth - 8, x));
+    y = Math.max(8, Math.min(window.innerHeight - fab.offsetHeight - 8, y));
+    fab.style.left = x + 'px';
+    fab.style.top = y + 'px';
+    fab.style.right = 'auto';
+    fab.style.bottom = 'auto';
+  });
+  document.addEventListener('mouseup', () => {
+    if (!dragging) return;
+    dragging = false;
+    if (!moved) toggleMusic();
+  });
+
+  function toggleMusic() {
+    if (audio.paused) {
+      audio.play().then(() => {
+        fab.classList.add('playing');
+        fab.textContent = '⏸';
+      }).catch(() => {});
+    } else {
+      audio.pause();
+      fab.classList.remove('playing');
+      fab.textContent = '🎵';
+    }
+  }
+})();
+</script>
+
 </body>
 </html>
